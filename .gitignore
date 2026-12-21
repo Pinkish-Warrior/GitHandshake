@@ -22,3 +22,6 @@ gemini-test.js.env git add .ignore
 
 # Private working notes
 docs/note.md
+
+# TypeScript incremental build caches
+*.tsbuildinfo
