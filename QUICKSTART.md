@@ -13,7 +13,7 @@ Get GitHandshake running locally in 5 minutes.
 ## 1. Clone and install
 
 ```bash
-git clone https://github.com/your-org/GitHandshake.git
+git clone https://github.com/Pinkish-Warrior/GitHandshake.git
 cd GitHandshake
 pnpm install
 ```
@@ -33,9 +33,7 @@ Edit `.env` and fill in your values:
 | `POSTGRES_DB` | Database name |
 | `DB_HOST` | `localhost` for local dev |
 | `DB_PORT` | `5432` (default) |
-| `DB_USERNAME` | Same as `POSTGRES_USER` |
-| `DB_PASSWORD` | Same as `POSTGRES_PASSWORD` |
-| `DB_DATABASE` | Same as `POSTGRES_DB` |
+| `DB_SSL` | `false` locally (`true` for Neon) |
 | `GITHUB_APP_ID` | From your GitHub App settings |
 | `GITHUB_CLIENT_ID` | From your GitHub App settings |
 | `GITHUB_CLIENT_SECRET` | From your GitHub App settings |
@@ -48,14 +46,14 @@ Edit `.env` and fill in your values:
 
 ## 3. Start the database
 
-Using Docker:
+Using Docker (`db` starts only PostgreSQL; plain `up` would also build the server and client containers):
 ```bash
-docker-compose up -d
+docker compose up -d db
 ```
 
 Using Podman:
 ```bash
-podman-compose up -d
+podman-compose up -d db
 ```
 
 Verify it's running:
@@ -69,7 +67,7 @@ docker exec -it githandshake-db-1 pg_isready
 pnpm --filter server start:dev
 ```
 
-The API will be available at `http://localhost:3001`.
+The API will be available at `http://localhost:3001/api` (Swagger docs at `http://localhost:3001/docs`).
 
 ## 5. Start the client
 
