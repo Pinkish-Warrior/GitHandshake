@@ -3,7 +3,7 @@ import { AppModule } from "./app.module";
 import { ConfigService } from "@nestjs/config";
 import { Logger } from "@nestjs/common";
 import { NestExpressApplication } from "@nestjs/platform-express";
-import * as session from "express-session";
+import session = require("express-session");
 import * as passport from "passport";
 import helmet from "helmet";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
@@ -50,7 +50,9 @@ async function bootstrap() {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle("GitHandshake API")
-    .setDescription("API for discovering good first issues across open source repositories")
+    .setDescription(
+      "API for discovering good first issues across open source repositories",
+    )
     .setVersion("1.0")
     .addTag("issues", "Browse and fetch good first issues")
     .addTag("auth", "GitHub OAuth authentication")
