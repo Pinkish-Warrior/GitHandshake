@@ -27,7 +27,10 @@ export class Issue {
   @Column({ type: "varchar", length: 100, nullable: true })
   language: string | null;
 
-  @ApiPropertyOptional({ example: ["good first issue", "help wanted"], nullable: true })
+  @ApiPropertyOptional({
+    example: ["good first issue", "help wanted"],
+    nullable: true,
+  })
   @Column({ type: "text", array: true, nullable: true, default: [] })
   labels: string[] | null;
 

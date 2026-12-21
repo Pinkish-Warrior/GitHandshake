@@ -6,7 +6,12 @@ import {
   Res,
   HttpStatus,
 } from "@nestjs/common";
-import { ApiTags, ApiOperation, ApiResponse, ApiExcludeEndpoint } from "@nestjs/swagger";
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiExcludeEndpoint,
+} from "@nestjs/swagger";
 import { AuthGuard } from "@nestjs/passport";
 import { Request, Response } from "express";
 
@@ -15,7 +20,11 @@ import { Request, Response } from "express";
 export class AuthController {
   @Get("github")
   @UseGuards(AuthGuard("github"))
-  @ApiOperation({ summary: "Initiate GitHub OAuth login", description: "Redirects the user to GitHub to authorize the application. Handled via the Next.js client proxy at /api/auth/github." })
+  @ApiOperation({
+    summary: "Initiate GitHub OAuth login",
+    description:
+      "Redirects the user to GitHub to authorize the application. Handled via the Next.js client proxy at /api/auth/github.",
+  })
   @ApiResponse({ status: 302, description: "Redirect to GitHub OAuth" })
   githubAuth() {
     // This route will redirect to GitHub for authentication
@@ -35,8 +44,21 @@ export class AuthController {
   }
 
   @Get("status")
-  @ApiOperation({ summary: "Check authentication status", description: "Returns whether the current session is authenticated and the user profile if so." })
-  @ApiResponse({ status: 200, description: "Authentication status", schema: { example: { status: "authenticated", user: { id: 1, github_username: "octocat" } } } })
+  @ApiOperation({
+    summary: "Check authentication status",
+    description:
+      "Returns whether the current session is authenticated and the user profile if so.",
+  })
+  @ApiResponse({
+    status: 200,
+    description: "Authentication status",
+    schema: {
+      example: {
+        status: "authenticated",
+        user: { id: 1, github_username: "octocat" },
+      },
+    },
+  })
   getStatus(@Req() req: Request) {
     if (req.user) {
       return { status: "authenticated", user: req.user };
@@ -46,7 +68,10 @@ export class AuthController {
   }
 
   @Get("logout")
-  @ApiOperation({ summary: "Log out", description: "Destroys the current session and logs the user out." })
+  @ApiOperation({
+    summary: "Log out",
+    description: "Destroys the current session and logs the user out.",
+  })
   @ApiResponse({ status: 200, description: "Successfully logged out" })
   logout(@Req() req: Request, @Res() res: Response) {
     req.logout(() => {

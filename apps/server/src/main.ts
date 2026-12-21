@@ -50,7 +50,9 @@ async function bootstrap() {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle("GitHandshake API")
-    .setDescription("API for discovering good first issues across open source repositories")
+    .setDescription(
+      "API for discovering good first issues across open source repositories",
+    )
     .setVersion("1.0")
     .addTag("issues", "Browse and fetch good first issues")
     .addTag("auth", "GitHub OAuth authentication")
